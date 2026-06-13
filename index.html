@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Devine Ministry — Equipping Believers. Building Faith. Glorifying God.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-950:#070f24;
+    --navy-900:#0a1633;
+    --navy-800:#0e1d40;
+    --navy-700:#13264f;
+    --navy-600:#1c3464;
+    --gold:#c9a14a;
+    --gold-light:#e2c279;
+    --gold-bright:#d8b24a;
+    --cream:#faf8f2;
+    --cream-2:#f3eee2;
+    --ink:#1a2238;
+    --ink-soft:#42506b;
+    --white:#ffffff;
+    --serif:'Cormorant Garamond',Georgia,serif;
+    --display:'Cinzel',Georgia,serif;
+    --body:'Lora',Georgia,serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  section[id]{scroll-margin-top:84px}
+  body{font-family:var(--body);color:var(--ink);background:var(--cream);line-height:1.7;overflow-x:hidden}
+  h1,h2,h3,h4{font-family:var(--display);font-weight:600;line-height:1.15;color:var(--navy-800)}
+  a{text-decoration:none;color:inherit}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+  .gold{color:var(--gold)}
+
+  /* ---------- buttons ---------- */
+  .btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--display);font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:15px 30px;border-radius:2px;transition:all .3s ease;cursor:pointer;border:none}
+  .btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-bright));color:var(--navy-900);box-shadow:0 8px 24px rgba(201,161,74,.28)}
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(201,161,74,.42)}
+  .btn-outline{background:transparent;color:var(--gold-light);border:1px solid rgba(201,161,74,.55)}
+  .btn-outline:hover{background:rgba(201,161,74,.12);border-color:var(--gold)}
+  .btn-yt{background:#cc1f1f;color:#fff;box-shadow:0 8px 22px rgba(204,31,31,.3)}
+  .btn-yt:hover{background:#e02525;transform:translateY(-2px)}
+
+  /* ---------- header ---------- */
+  header{position:fixed;top:0;left:0;right:0;z-index:100;transition:all .35s ease;padding:20px 0}
+  header.scrolled{background:rgba(8,18,42,.94);backdrop-filter:blur(10px);padding:12px 0;box-shadow:0 4px 30px rgba(0,0,0,.35)}
+  .nav{display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:13px}
+  .brand .mark{width:42px;height:42px;flex-shrink:0}
+  .brand-text{font-family:var(--display);font-weight:700;font-size:1.15rem;letter-spacing:.16em;color:#fff;line-height:1}
+  .brand-text small{display:block;font-size:.52rem;letter-spacing:.42em;color:var(--gold-light);margin-top:3px;font-weight:500}
+  .nav-links{display:flex;gap:34px;align-items:center}
+  .nav-links a{font-family:var(--display);font-size:.74rem;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.82);font-weight:500;transition:color .25s;position:relative}
+  .nav-links a::after{content:'';position:absolute;left:0;bottom:-6px;width:0;height:1px;background:var(--gold);transition:width .3s}
+  .nav-links a:hover{color:var(--gold-light)}
+  .nav-links a:hover::after{width:100%}
+  .menu-btn{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:6px}
+  .menu-btn span{width:24px;height:2px;background:var(--gold-light);transition:.3s}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;
+    background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(216,178,74,.22),transparent 60%),
+    linear-gradient(180deg,var(--navy-900) 0%,var(--navy-950) 100%);
+    overflow:hidden;padding:130px 0 90px}
+  .rays{position:absolute;inset:0;background:
+    conic-gradient(from 180deg at 50% -10%,transparent 0deg,rgba(226,194,121,.06) 30deg,transparent 60deg,rgba(226,194,121,.05) 90deg,transparent 120deg);
+    pointer-events:none}
+  .sparkle{position:absolute;border-radius:50%;background:var(--gold-light);opacity:.5;animation:twinkle 4s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.7;transform:scale(1.1)}}
+  .hero-inner{position:relative;z-index:2;max-width:840px;padding:0 24px}
+  .hero-mono{margin:0 auto 6px;width:118px;height:118px}
+  .wordmark{font-family:var(--display);font-weight:700;color:#fff;font-size:clamp(2.8rem,8vw,5rem);letter-spacing:.14em;line-height:1;text-shadow:0 4px 30px rgba(0,0,0,.4)}
+  .submark{display:flex;align-items:center;justify-content:center;gap:18px;margin:14px 0 26px}
+  .submark .line{height:1px;width:54px;background:linear-gradient(90deg,transparent,var(--gold))}
+  .submark .line.r{background:linear-gradient(90deg,var(--gold),transparent)}
+  .submark span{font-family:var(--display);letter-spacing:.5em;font-size:clamp(.85rem,2.4vw,1.15rem);color:var(--gold-light);font-weight:600;padding-left:.5em}
+  .hero-tag{font-family:var(--serif);font-style:italic;font-size:clamp(1.25rem,3.2vw,1.7rem);color:#fff;margin-bottom:18px;font-weight:500}
+  .hero-tag b{color:var(--gold-light);font-weight:600;font-style:normal}
+  .hero-sub{font-size:1.06rem;color:rgba(255,255,255,.78);max-width:580px;margin:0 auto 38px}
+  .hero-cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:rgba(226,194,121,.6);font-size:1.4rem;animation:bob 2s ease-in-out infinite;z-index:2}
+  @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+  /* ---------- section base ---------- */
+  section{position:relative}
+  .pad{padding:96px 0}
+  .eyebrow{font-family:var(--display);font-size:.74rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:600;text-align:center;margin-bottom:14px}
+  .sec-title{text-align:center;font-size:clamp(1.9rem,4.6vw,2.9rem);margin-bottom:18px}
+  .sec-rule{width:64px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 22px}
+  .sec-lead{text-align:center;max-width:640px;margin:0 auto 56px;color:var(--ink-soft);font-size:1.08rem}
+
+  /* ---------- mission ---------- */
+  .mission{background:var(--cream)}
+  .mission .sec-lead{margin-bottom:40px}
+  .pullquote{max-width:760px;margin:0 auto;text-align:center;padding:38px 40px;border-top:1px solid rgba(201,161,74,.35);border-bottom:1px solid rgba(201,161,74,.35)}
+  .pullquote .big{font-family:var(--display);font-size:clamp(1.2rem,3vw,1.65rem);color:var(--navy-800);letter-spacing:.04em;margin-bottom:8px}
+  .pullquote .small{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--ink-soft)}
+
+  /* ---------- pillars ---------- */
+  .pillars{background:var(--cream-2)}
+  .pillar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+  .pillar{background:#fff;border:1px solid rgba(26,34,72,.08);border-radius:4px;padding:38px 26px;text-align:center;transition:all .35s ease;position:relative;overflow:hidden}
+  .pillar::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-bright));transform:scaleX(0);transition:transform .35s ease}
+  .pillar:hover{transform:translateY(-8px);box-shadow:0 22px 44px rgba(10,22,51,.13)}
+  .pillar:hover::before{transform:scaleX(1)}
+  .pillar .icon{width:56px;height:56px;margin:0 auto 20px;color:var(--navy-700)}
+  .pillar:hover .icon{color:var(--gold)}
+  .pillar .icon svg{width:100%;height:100%;transition:color .35s}
+  .pillar h3{font-size:1.12rem;letter-spacing:.05em;margin-bottom:12px}
+  .pillar p{font-size:.96rem;color:var(--ink-soft)}
+
+  /* ---------- resources ---------- */
+  .resources{background:var(--cream)}
+  .note{text-align:center;font-family:var(--serif);font-style:italic;color:var(--ink-soft);font-size:1rem;margin:-30px auto 44px;max-width:560px}
+  .res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .res-card{background:#fff;border:1px solid rgba(26,34,72,.09);border-radius:4px;overflow:hidden;transition:all .35s ease;display:flex;flex-direction:column}
+  .res-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(10,22,51,.12);border-color:rgba(201,161,74,.4)}
+  .res-top{background:linear-gradient(135deg,var(--navy-800),var(--navy-700));padding:24px;display:flex;align-items:center;justify-content:center;min-height:128px}
+  .res-top svg{width:50px;height:50px;color:var(--gold-light)}
+  .res-body{padding:24px 26px 28px;flex:1;display:flex;flex-direction:column}
+  .res-tag{font-family:var(--display);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:10px}
+  .res-card h3{font-size:1.18rem;margin-bottom:10px;line-height:1.25}
+  .res-card p{font-size:.95rem;color:var(--ink-soft);margin-bottom:18px;flex:1}
+  .res-link{font-family:var(--display);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--navy-700);font-weight:600;display:inline-flex;align-items:center;gap:7px;transition:gap .25s,color .25s}
+  .res-link:hover{color:var(--gold);gap:12px}
+  .res-cta{text-align:center;margin-top:52px}
+  .cat-group{margin-bottom:50px}
+  .cat-group:last-of-type{margin-bottom:0}
+  .cat-head{font-family:var(--display);font-size:1rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--navy-700);text-align:left;margin:0 0 22px;display:flex;align-items:center;gap:18px}
+  .cat-head::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(201,161,74,.55),transparent)}
+  .res-cover{display:none;width:100%;max-width:158px;height:auto;border-radius:3px;box-shadow:0 12px 30px rgba(0,0,0,.5);border:1px solid rgba(201,161,74,.4)}
+  .res-cover.loaded{display:block}
+
+  /* ---------- podcast ---------- */
+  .podcast{background:linear-gradient(160deg,var(--navy-900),var(--navy-950));color:#fff;overflow:hidden}
+  .podcast::after{content:'';position:absolute;top:-30%;right:-10%;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(216,178,74,.12),transparent 70%);pointer-events:none}
+  .pod-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:center}
+  .pod-badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-light);border:1px solid rgba(201,161,74,.4);border-radius:40px;padding:9px 20px;margin-bottom:24px}
+  .pod-grid h2{color:#fff;font-size:clamp(2rem,4.5vw,2.9rem);margin-bottom:8px}
+  .pod-grid .yt-name{font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--gold-light);margin-bottom:26px}
+  .pod-expect{list-style:none;margin-bottom:34px}
+  .pod-expect li{display:flex;align-items:flex-start;gap:14px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.86);font-size:1.02rem}
+  .pod-expect li:last-child{border-bottom:none}
+  .pod-expect .dot{color:var(--gold);font-size:1.1rem;line-height:1.6;flex-shrink:0}
+  .pod-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .pod-card{background:rgba(255,255,255,.04);border:1px solid rgba(201,161,74,.25);border-radius:6px;padding:46px 40px;text-align:center}
+  .pod-card .month{font-family:var(--display);font-weight:700;letter-spacing:.1em;color:var(--gold-light);font-size:.9rem}
+  .pod-card .date{font-family:var(--display);font-weight:700;color:#fff;font-size:clamp(2.4rem,5vw,3.4rem);line-height:1;margin:8px 0 4px}
+  .pod-card .year{font-family:var(--display);color:var(--gold);font-size:1.4rem;letter-spacing:.2em}
+  .pod-card .divider{width:50px;height:1px;background:rgba(201,161,74,.5);margin:22px auto}
+  .pod-card .tagline{font-family:var(--serif);font-style:italic;color:rgba(255,255,255,.78);font-size:1.05rem}
+
+  /* ---------- about ---------- */
+  .about{background:var(--cream-2)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .about-text h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:8px}
+  .about-text .eyebrow{text-align:left}
+  .about-text .sub{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:1.3rem;margin-bottom:22px}
+  .about-text p{color:var(--ink-soft);margin-bottom:16px;font-size:1.04rem}
+  .about-text p b{color:var(--navy-800);font-weight:600}
+  .verse-card{background:#fff;border:1px solid rgba(201,161,74,.3);border-radius:6px;padding:48px 44px;box-shadow:0 18px 44px rgba(10,22,51,.08);position:relative}
+  .verse-card .qmark{font-family:var(--display);font-size:5rem;color:rgba(201,161,74,.22);line-height:.5;position:absolute;top:30px;left:30px}
+  .verse-card blockquote{font-family:var(--serif);font-style:italic;font-size:1.45rem;color:var(--navy-800);line-height:1.5;margin:18px 0 18px;position:relative;z-index:1}
+  .verse-card cite{font-family:var(--display);font-style:normal;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
+
+  /* ---------- connect ---------- */
+  .connect{background:linear-gradient(160deg,var(--navy-800),var(--navy-900));color:#fff;text-align:center}
+  .connect h2{color:#fff}
+  .connect .sec-lead{color:rgba(255,255,255,.75)}
+  .connect-row{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--navy-950);color:rgba(255,255,255,.6);padding:60px 0 34px}
+  .foot-top{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap;padding-bottom:38px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .foot-brand{max-width:330px}
+  .foot-brand .brand{margin-bottom:16px}
+  .foot-brand p{font-size:.95rem;line-height:1.7}
+  .foot-cols{display:flex;gap:64px;flex-wrap:wrap}
+  .foot-col h4{font-family:var(--display);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-light);margin-bottom:16px;font-weight:600}
+  .foot-col a{display:block;font-size:.92rem;color:rgba(255,255,255,.6);margin-bottom:11px;transition:color .25s}
+  .foot-col a:hover{color:var(--gold-light)}
+  .foot-bottom{padding-top:26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:.82rem}
+  .foot-bottom .verse{font-family:var(--serif);font-style:italic;color:rgba(201,161,74,.7)}
+
+  .reveal{opacity:0;transform:translateY(32px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:980px){
+    .pillar-grid{grid-template-columns:repeat(2,1fr)}
+    .res-grid{grid-template-columns:repeat(2,1fr)}
+    .pod-grid,.about-grid{grid-template-columns:1fr;gap:44px}
+    .pod-card{order:-1}
+  }
+  @media(max-width:680px){
+    .nav-links{position:fixed;top:0;right:-100%;height:100vh;width:74%;max-width:320px;background:var(--navy-900);flex-direction:column;justify-content:center;gap:30px;transition:right .4s ease;box-shadow:-10px 0 40px rgba(0,0,0,.4);padding:40px}
+    .nav-links.open{right:0}
+    .nav-links a{font-size:.95rem}
+    .menu-btn{display:flex;z-index:120}
+    .menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .menu-btn.open span:nth-child(2){opacity:0}
+    .menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+    .pad{padding:70px 0}
+    .res-grid{grid-template-columns:1fr}
+    .pillar-grid{grid-template-columns:1fr;gap:18px}
+    .pillar{display:flex;align-items:center;text-align:left;gap:20px;padding:24px}
+    .pillar .icon{margin:0;width:46px;height:46px;flex-shrink:0}
+    .verse-card{padding:40px 28px}
+    .foot-cols{gap:38px}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="wrap nav">
+    <a href="#top" class="brand">
+      <svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="47" fill="none" stroke="#c9a14a" stroke-width="2"/>
+        <text x="30" y="62" font-family="Cinzel,serif" font-size="42" font-weight="700" fill="#fff">D</text>
+        <text x="52" y="62" font-family="Cinzel,serif" font-size="42" font-weight="700" fill="#c9a14a">M</text>
+        <rect x="47.5" y="20" width="5" height="22" fill="#c9a14a"/>
+        <rect x="42" y="27" width="16" height="5" fill="#c9a14a"/>
+      </svg>
+      <span class="brand-text">DEVINE<small>MINISTRY</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#mission">Mission</a>
+      <a href="#pillars">Resources</a>
+      <a href="#library">Library</a>
+      <a href="#podcast">Podcast</a>
+      <a href="#about">About</a>
+      <a href="#connect">Connect</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="rays"></div>
+  <div class="sparkles" id="sparkles"></div>
+  <div class="hero-inner">
+    <svg class="hero-mono" viewBox="0 0 120 120" aria-hidden="true">
+      <text x="22" y="80" font-family="Cinzel,serif" font-size="62" font-weight="700" fill="#fff">D</text>
+      <text x="56" y="80" font-family="Cinzel,serif" font-size="62" font-weight="700" fill="#d8b24a">M</text>
+      <rect x="56" y="14" width="7" height="32" rx="1" fill="#d8b24a"/>
+      <rect x="48" y="24" width="23" height="7" rx="1" fill="#d8b24a"/>
+      <path d="M18 92 Q60 104 102 92" fill="none" stroke="#c9a14a" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+    <div class="wordmark">DEVINE</div>
+    <div class="submark"><span class="line"></span><span>MINISTRY</span><span class="line r"></span></div>
+    <p class="hero-tag">Equipping Believers. Building Faith. <b>Glorifying God.</b></p>
+    <p class="hero-sub">Verse-by-verse Bible teaching and resources that help everyday believers study God's Word in depth — and learn to handle Scripture for themselves.</p>
+    <div class="hero-cta">
+      <a href="#pillars" class="btn btn-gold">Explore Resources</a>
+      <a href="#podcast" class="btn btn-outline">The Podcast</a>
+    </div>
+  </div>
+  <a href="#mission" class="scroll-cue" aria-label="Scroll down">⌄</a>
+</section>
+
+<!-- MISSION -->
+<section class="mission pad reveal" id="mission">
+  <div class="wrap">
+    <p class="eyebrow">Our Mission</p>
+    <h2 class="sec-title">Serious Study of God's Word</h2>
+    <div class="sec-rule"></div>
+    <p class="sec-lead">Devine Ministry exists to equip believers with clear, grounded, Scripture-centered teaching. Through in-depth studies, theology resources, devotionals, and expository teaching, we help ordinary Christians learn not just <em>what</em> the Bible says — but <em>how</em> to study it for themselves.</p>
+    <div class="pullquote">
+      <div class="big">No Gimmicks. No Fluff.</div>
+      <div class="small">Just serious Bible study for serious students of God's Word.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section class="pillars pad reveal" id="pillars">
+  <div class="wrap">
+    <p class="eyebrow">What We Offer</p>
+    <h2 class="sec-title">Four Pillars of Study</h2>
+    <div class="sec-rule"></div>
+    <p class="sec-lead">Every resource is built to take you deeper into the text — faithfully, clearly, and accessibly.</p>
+    <div class="pillar-grid">
+      <div class="pillar">
+        <div class="icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 10c-4-3-10-3-14-1v28c4-2 10-2 14 1 4-3 10-3 14-1V9c-4-2-10-2-14 1z"/><line x1="24" y1="10" x2="24" y2="38"/></svg></div>
+        <h3>In-Depth Bible Studies</h3>
+        <p>Book-by-book and topical studies that dig into context, language, and meaning so the text opens up clearly.</p>
+      </div>
+      <div class="pillar">
+        <div class="icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><rect x="11" y="30" width="26" height="7" rx="1"/><rect x="13" y="22" width="22" height="7" rx="1"/><rect x="15" y="14" width="18" height="7" rx="1"/></svg></div>
+        <h3>Theology Resources</h3>
+        <p>Clear teaching on grace, the dispensations, prophecy, and sound doctrine — rightly dividing the Word of Truth.</p>
+      </div>
+      <div class="pillar">
+        <div class="icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 14c5-2 9-2 14 1v22c-5-3-9-3-14-1z"/><path d="M36 9l-9 9v19c5-3 9-3 13-1V14"/><path d="M36 9l4-1 1 4-5 5z" fill="currentColor"/></svg></div>
+        <h3>Devotionals</h3>
+        <p>Short, Scripture-rooted readings to encourage your daily walk and keep your eyes fixed on Christ.</p>
+      </div>
+      <div class="pillar">
+        <div class="icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 22h16l-3 16H19z"/><line x1="24" y1="22" x2="24" y2="14"/><path d="M20 14h8" /><circle cx="33" cy="11" r="2.5" fill="currentColor" stroke="none"/><line x1="31" y1="13" x2="26" y2="16"/></svg></div>
+        <h3>Expository Teaching</h3>
+        <p>Verse-by-verse teaching that lets the text speak for itself — faithful, practical, and easy to follow.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIBRARY / RESOURCES -->
+<section class="resources pad reveal" id="library">
+  <div class="wrap">
+    <p class="eyebrow">The Library</p>
+    <h2 class="sec-title">Studies &amp; Outlines</h2>
+    <div class="sec-rule"></div>
+    <p class="sec-lead">Books, studies, and teaching series available now — with more added regularly. Every title links straight to its page on Amazon.</p>
+
+    <div class="cat-group">
+      <h3 class="cat-head">In-Depth Bible Studies</h3>
+      <div class="res-grid">
+        <article class="res-card">
+          <div class="res-top"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 10c-4-3-10-3-14-1v28c4-2 10-2 14 1 4-3 10-3 14-1V9c-4-2-10-2-14 1z"/><line x1="24" y1="10" x2="24" y2="38"/></svg></div>
+          <div class="res-body">
+            <span class="res-tag">In-Depth Bible Study</span>
+            <h3>Come and See</h3>
+            <p>A verse-by-verse journey through the Gospel of John (1:1–2:11) — that you might behold the Word made flesh and believe on Him for life.</p>
+            <a href="https://a.co/d/02fySvyn" target="_blank" rel="noopener" class="res-link">View on Amazon →</a>
+          </div>
+        </article>
+        <article class="res-card">
+          <div class="res-top"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 10c-4-3-10-3-14-1v28c4-2 10-2 14 1 4-3 10-3 14-1V9c-4-2-10-2-14 1z"/><line x1="24" y1="10" x2="24" y2="38"/></svg></div>
+          <div class="res-body">
+            <span class="res-tag">In-Depth Bible Study</span>
+            <h3>He Is Supreme</h3>
+            <p>An in-depth study of Colossians 1:15–20, exalting the Son as Creator, Sustainer, and Head over all things.</p>
+            <a href="https://a.co/d/0c4I7rge" target="_blank" rel="noopener" class="res-link">View on Amazon →</a>
+          </div>
+        </article>
+        <article class="res-card">
+          <div class="res-top"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 10c-4-3-10-3-14-1v28c4-2 10-2 14 1 4-3 10-3 14-1V9c-4-2-10-2-14 1z"/><line x1="24" y1="10" x2="24" y2="38"/></svg></div>
+          <div class="res-body">
+            <span class="res-tag">In-Depth Bible Study</span>
+            <h3>The Foundation</h3>
+            <p>Trace the Abrahamic Covenant and see how God's unconditional promises form the foundation of His eternal purpose.</p>
+            <a href="https://a.co/d/0eoDOs5X" target="_blank" rel="noopener" class="res-link">View on Amazon →</a>
+          </div>
+        </article>
+        <article class="res-card">
+          <div class="res-top"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 10c-4-3-10-3-14-1v28c4-2 10-2 14 1 4-3 10-3 14-1V9c-4-2-10-2-14 1z"/><line x1="24" y1="10" x2="24" y2="38"/></svg></div>
+          <div class="res-body">
+            <span class="res-tag">In-Depth Bible Study</span>
+            <h3>The Throne Eternal</h3>
+            <p>A study of the Davidic Covenant and the coming reign of Messiah — the promised King whose throne is established forever.</p>
+            <a href="https://a.co/d/01RaVv3g" target="_blank" rel="noopener" class="res-link">View on Amazon →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="cat-group">
+      <h3 class="cat-head">Theology Resources</h3>
+      <div class="res-grid">
+        <article class="res-card">
+          <div class="res-top"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><rect x="11" y="30" width="26" height="7" rx="1"/><rect x="13" y="22" width="22" height="7" rx="1"/><rect x="15" y="14" width="18" height="7" rx="1"/></svg></div>
+          <div class="res-body">
+            <span class="res-tag">Theology Resource</span>
+            <h3>Rightly Dividing</h3>
+            <p>A practical guide to handling Scripture accurately — taking each passage in its context and rightly dividing the Word of Truth (2 Tim 2:15).</p>
+            <a href="https://a.co/d/08JBgicr" target="_blank" rel="noopener" class="res-link">View on Amazon →</a>
+          </div>
+        </article>
+        <article class="res-card">
+          <div class="res-top"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><rect x="11" y="30" width="26" height="7" rx="1"/><rect x="13" y="22" width="22" height="7" rx="1"/><rect x="15" y="14" width="18" height="7" rx="1"/></svg></div>
+          <div class="res-body">
+            <span class="res-tag">Theology Resource</span>
+            <h3>Firstborn, Not First-Created</h3>
+            <p>A short defense of the full deity of Christ — answering the "firstborn" objection and serving as a field guide to modern syncretism.</p>
+            <a href="https://a.co/d/0hvRRwlJ" target="_blank" rel="noopener" class="res-link">View on Amazon →</a>
+          </div>
+        </article>
+        <article class="res-card">
+          <div class="res-top"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><rect x="11" y="30" width="26" height="7" rx="1"/><rect x="13" y="22" width="22" height="7" rx="1"/><rect x="15" y="14" width="18" height="7" rx="1"/></svg></div>
+          <div class="res-body">
+            <span class="res-tag">Theology Resource</span>
+            <h3>One Gospel, Many Ages</h3>
+            <p>A dispensational study showing that in every age salvation has always been the free gift of God, received by faith alone in Christ alone.</p>
+            <a href="https://a.co/d/0avQCRAD" target="_blank" rel="noopener" class="res-link">View on Amazon →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="cat-group">
+      <h3 class="cat-head">Devotionals</h3>
+      <div class="res-grid">
+        <article class="res-card">
+          <div class="res-top"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 14c5-2 9-2 14 1v22c-5-3-9-3-14-1z"/><path d="M36 9l-9 9v19c5-3 9-3 13-1V14"/><path d="M36 9l4-1 1 4-5 5z" fill="currentColor"/></svg></div>
+          <div class="res-body">
+            <span class="res-tag">Devotional</span>
+            <h3>The God Who Says I Will</h3>
+            <p>Thirty days of readings in the Abrahamic Covenant — meeting the God who binds Himself by promise and always keeps His word.</p>
+            <a href="https://a.co/d/0i8uNl3c" target="_blank" rel="noopener" class="res-link">View on Amazon →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="cat-group">
+      <h3 class="cat-head">Expository Teaching &amp; Study Series</h3>
+      <div class="res-grid">
+        <article class="res-card">
+          <div class="res-top"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 22h16l-3 16H19z"/><line x1="24" y1="22" x2="24" y2="14"/><path d="M20 14h8"/><circle cx="33" cy="11" r="2.5" fill="currentColor" stroke="none"/><line x1="31" y1="13" x2="26" y2="16"/></svg></div>
+          <div class="res-body">
+            <span class="res-tag">Teaching Series</span>
+            <h3>One Gospel, Many Ages — Teaching Series</h3>
+            <p>A twelve-session teaching series for classes and small groups, walking through how God has saved sinners by faith across the ages.</p>
+            <a href="https://a.co/d/09u9N7HB" target="_blank" rel="noopener" class="res-link">View on Amazon →</a>
+          </div>
+        </article>
+        <article class="res-card">
+          <div class="res-top"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 22h16l-3 16H19z"/><line x1="24" y1="22" x2="24" y2="14"/><path d="M20 14h8"/><circle cx="33" cy="11" r="2.5" fill="currentColor" stroke="none"/><line x1="31" y1="13" x2="26" y2="16"/></svg></div>
+          <div class="res-body">
+            <span class="res-tag">Self-Paced Study</span>
+            <h3>One Gospel, Many Ages — Self-Paced Study</h3>
+            <p>A nine-session, self-paced companion study — work through the One Gospel, Many Ages material at your own pace.</p>
+            <a href="https://a.co/d/0fH3JXqU" target="_blank" rel="noopener" class="res-link">View on Amazon →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="res-cta">
+      <a href="https://www.amazon.com/author/devineministryresources" target="_blank" rel="noopener" class="btn btn-gold">Browse Books on Amazon</a>
+    </div>
+  </div>
+</section>
+
+<!-- PODCAST -->
+<section class="podcast pad reveal" id="podcast">
+  <div class="wrap">
+    <div class="pod-grid">
+      <div>
+        <span class="pod-badge">✦ Something New Is Coming ✦</span>
+        <h2>The In-Depth Bible Study Podcast</h2>
+        <p class="yt-name">Launching on YouTube</p>
+        <ul class="pod-expect">
+          <li><span class="dot">✦</span> Verse-by-verse Bible teaching</li>
+          <li><span class="dot">✦</span> Free Grace theology</li>
+          <li><span class="dot">✦</span> Dispensational studies</li>
+          <li><span class="dot">✦</span> Bible prophecy and covenant themes</li>
+          <li><span class="dot">✦</span> Practical application from Scripture</li>
+        </ul>
+        <div class="pod-cta">
+          <a href="#" class="btn btn-yt" target="_blank" rel="noopener">▶ Subscribe on YouTube</a>
+          <a href="https://www.facebook.com/profile.php?id=61589839585220" target="_blank" rel="noopener" class="btn btn-outline">Follow for Updates</a>
+        </div>
+      </div>
+      <div class="pod-card">
+        <div class="month">Launching</div>
+        <div class="date">August</div>
+        <div class="year">2026</div>
+        <div class="divider"></div>
+        <p class="tagline">"Just serious Bible study for serious students of God's Word."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about pad reveal" id="about">
+  <div class="wrap about-grid">
+    <div class="about-text">
+      <p class="eyebrow">What We Believe</p>
+      <h2>Rooted in Grace</h2>
+      <p class="sub">Focused on the text.</p>
+      <p>We teach the good news that <b>eternal life is the free gift of God</b>, received by faith alone in Christ alone — apart from works (Ephesians 2:8–9). Assurance rests not on our performance but on God's promise and the finished work of Christ.</p>
+      <p>Using a <b>literal, grammatical, historical</b> approach and the King James Version, we aim to rightly divide the Word of Truth — distinguishing law from grace, Israel from the Church, and salvation from discipleship — so that Scripture opens up with clarity and confidence.</p>
+      <p>Whether you are opening the Bible seriously for the first time or have studied for years, these resources are built to help you grow.</p>
+    </div>
+    <div class="verse-card">
+      <span class="qmark">"</span>
+      <blockquote>Study to shew thyself approved unto God, a workman that needeth not to be ashamed, rightly dividing the word of truth.</blockquote>
+      <cite>— 2 Timothy 2:15, KJV</cite>
+    </div>
+  </div>
+</section>
+
+<!-- CONNECT -->
+<section class="connect pad reveal" id="connect">
+  <div class="wrap">
+    <p class="eyebrow">Stay Connected</p>
+    <h2 class="sec-title">Join the Study</h2>
+    <div class="sec-rule"></div>
+    <p class="sec-lead">Follow along, explore the books, and watch for the podcast launching this August.</p>
+    <div class="connect-row">
+      <a href="https://www.facebook.com/profile.php?id=61589839585220" target="_blank" rel="noopener" class="btn btn-gold">Follow on Facebook</a>
+      <a href="https://www.amazon.com/author/devineministryresources" target="_blank" rel="noopener" class="btn btn-outline">Books on Amazon</a>
+      <a href="#" target="_blank" rel="noopener" class="btn btn-yt">▶ Subscribe on YouTube</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="#top" class="brand">
+          <svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="47" fill="none" stroke="#c9a14a" stroke-width="2"/>
+            <text x="30" y="62" font-family="Cinzel,serif" font-size="42" font-weight="700" fill="#fff">D</text>
+            <text x="52" y="62" font-family="Cinzel,serif" font-size="42" font-weight="700" fill="#c9a14a">M</text>
+            <rect x="47.5" y="20" width="5" height="22" fill="#c9a14a"/>
+            <rect x="42" y="27" width="16" height="5" fill="#c9a14a"/>
+          </svg>
+          <span class="brand-text">DEVINE<small>MINISTRY</small></span>
+        </a>
+        <p>Equipping believers with clear, serious, Scripture-centered teaching — that they might know God's Word and study it for themselves.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h4>Explore</h4>
+          <a href="#mission">Mission</a>
+          <a href="#pillars">Resources</a>
+          <a href="#library">Library</a>
+          <a href="#podcast">Podcast</a>
+          <a href="#about">About</a>
+        </div>
+        <div class="foot-col">
+          <h4>Connect</h4>
+          <a href="https://www.facebook.com/profile.php?id=61589839585220" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.amazon.com/author/devineministryresources" target="_blank" rel="noopener">Amazon Books</a>
+          <a href="#" target="_blank" rel="noopener">YouTube</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Devine Ministry. All rights reserved.</span>
+      <span class="verse">"Rightly dividing the word of truth." — 2 Timothy 2:15</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // sticky header
+  const header=document.getElementById('header');
+  window.addEventListener('scroll',()=>{header.classList.toggle('scrolled',window.scrollY>40)});
+
+  // mobile menu
+  const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
+  menuBtn.addEventListener('click',()=>{menuBtn.classList.toggle('open');navLinks.classList.toggle('open')});
+  navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menuBtn.classList.remove('open');navLinks.classList.remove('open')}));
+
+  // reveal on scroll
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // in-page smooth scroll (prevents the sandbox external-link prompt)
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',ev=>{
+      ev.preventDefault();
+      const h=a.getAttribute('href');
+      if(h==='#')return;
+      if(h==='#top'){window.scrollTo({top:0,behavior:'smooth'});return;}
+      const t=document.querySelector(h);
+      if(t)t.scrollIntoView({behavior:'smooth'});
+    });
+  });
+
+  // load local book covers (covers/<slug>.jpg); falls back to the icon if absent
+  const coverMap={
+    "Come and See":"come-and-see",
+    "He Is Supreme":"he-is-supreme",
+    "The Foundation":"the-foundation",
+    "The Throne Eternal":"the-throne-eternal",
+    "Rightly Dividing":"rightly-dividing",
+    "Firstborn, Not First-Created":"firstborn-not-first-created",
+    "One Gospel, Many Ages":"one-gospel-many-ages",
+    "The God Who Says I Will":"the-god-who-says-i-will",
+    "One Gospel, Many Ages — Teaching Series":"one-gospel-many-ages-teaching-series",
+    "One Gospel, Many Ages — Self-Paced Study":"one-gospel-many-ages-self-paced-study"
+  };
+  document.querySelectorAll('.res-card').forEach(card=>{
+    const titleEl=card.querySelector('.res-body h3');
+    const top=card.querySelector('.res-top');
+    if(!titleEl||!top)return;
+    const slug=coverMap[titleEl.textContent.trim()];
+    if(!slug)return;
+    const img=document.createElement('img');
+    img.className='res-cover';
+    img.alt=titleEl.textContent.trim()+' book cover';
+    img.src='covers/'+slug+'.jpg';
+    img.addEventListener('load',()=>{
+      img.classList.add('loaded');
+      const ic=top.querySelector('svg');
+      if(ic)ic.style.display='none';
+    });
+    top.insertBefore(img,top.firstChild);
+  });
+
+  // sparkles in hero
+  const sp=document.getElementById('sparkles');
+  for(let i=0;i<26;i++){
+    const s=document.createElement('div');
+    s.className='sparkle';
+    const sz=Math.random()*3+1.5;
+    s.style.width=sz+'px';s.style.height=sz+'px';
+    s.style.left=Math.random()*100+'%';
+    s.style.top=Math.random()*70+'%';
+    s.style.animationDelay=(Math.random()*4)+'s';
+    sp.appendChild(s);
+  }
+</script>
+</body>
+</html>
